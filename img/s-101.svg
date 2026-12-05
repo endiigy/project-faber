@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="Sample sheet S-101, structural grid and beam B3">
+  <rect width="600" height="420" fill="#f4f6f8"/>
+  <g stroke="#c5ced6" stroke-width="1">
+    <path d="M0 40H600M0 80H600M0 120H600M0 160H600M0 200H600M0 240H600M0 280H600M0 320H600M0 360H600M40 0V420M80 0V420M120 0V420M160 0V420M200 0V420M240 0V420M280 0V420M320 0V420M360 0V420M400 0V420M440 0V420M480 0V420M520 0V420M560 0V420"/>
+  </g>
+  <g fill="none" stroke="#5c6b7a" stroke-width="2">
+    <path d="M80 40V340M200 40V340M320 40V340M440 40V340M540 40V340"/>
+    <path d="M80 70H540M80 190H540M80 310H540"/>
+  </g>
+  <path d="M200 176H440V204H200Z" fill="#d9e0e7" stroke="#2f3d4a" stroke-width="6"/>
+  <g fill="#2f3d4a" font-family="Segoe UI, sans-serif" font-size="14">
+    <text x="74" y="28">A</text>
+    <text x="194" y="28">B</text>
+    <text x="314" y="28">C</text>
+    <text x="434" y="28">D</text>
+    <text x="548" y="86">1</text>
+    <text x="548" y="206">2</text>
+    <text x="548" y="326">3</text>
+    <text x="286" y="168">BEAM B3</text>
+    <text x="230" y="250">LEVEL 2 FRAMING</text>
+  </g>
+  <g font-family="Segoe UI, sans-serif" fill="#31484c">
+    <rect x="36" y="368" width="528" height="36" fill="#e8eef3" stroke="#c9d4de"/>
+    <text x="48" y="391" font-size="13">S-101  ·  REV 1  ·  CURRENT  ·  SAMPLE SHEET</text>
+  </g>
+</svg>

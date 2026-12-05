@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-label="Sample sheet A-102, architectural level 1">
+  <rect width="600" height="420" fill="#fbf8f3"/>
+  <g stroke="#eadfce" stroke-width="1">
+    <path d="M0 40H600M0 80H600M0 120H600M0 160H600M0 200H600M0 240H600M0 280H600M0 320H600M0 360H600M40 0V420M80 0V420M120 0V420M160 0V420M200 0V420M240 0V420M280 0V420M320 0V420M360 0V420M400 0V420M440 0V420M480 0V420M520 0V420M560 0V420"/>
+  </g>
+  <g fill="#f3eadc" stroke="#8a6a45" stroke-width="3">
+    <path d="M48 46H250V300H48Z"/>
+    <path d="M250 46H552V168H250Z"/>
+    <path d="M270 188H400V300H270Z"/>
+    <path d="M420 188H552V300H420Z"/>
+  </g>
+  <path d="M48 300H552V340H48Z" fill="none" stroke="#8a6a45" stroke-width="3"/>
+  <g fill="#6d5538" font-family="Segoe UI, sans-serif" font-size="14">
+    <text x="110" y="170">LOBBY</text>
+    <text x="340" y="110">WAITING</text>
+    <text x="292" y="250">EXAM 104</text>
+    <text x="448" y="250">EXAM 103</text>
+    <text x="250" y="328">PUBLIC CORRIDOR</text>
+  </g>
+  <g font-family="Segoe UI, sans-serif" fill="#31484c">
+    <rect x="36" y="368" width="528" height="36" fill="#f6efe4" stroke="#e2d3bc"/>
+    <text x="48" y="391" font-size="13">A-102  ·  REV 2  ·  CURRENT  ·  SAMPLE SHEET</text>
+  </g>
+</svg>

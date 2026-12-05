@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Sample field photo of rebar in Bay A">
+  <rect width="800" height="500" fill="#cfc4ae"/>
+  <g stroke="#6e6252" stroke-width="8">
+    <path d="M60 80H740M60 150H740M60 220H740M60 290H740M60 360H740"/>
+    <path d="M100 50V390M190 50V390M280 50V390M370 50V390M460 50V390M550 50V390M640 50V390M730 50V390"/>
+  </g>
+  <circle cx="280" cy="220" r="54" fill="none" stroke="#a65a30" stroke-width="8" stroke-dasharray="8 6"/>
+  <rect x="0" y="420" width="800" height="80" fill="#142a31"/>
+  <text x="36" y="468" fill="#e7f3f0" font-family="Segoe UI, sans-serif" font-size="28">SAMPLE FIELD PHOTO · BAY A REBAR</text>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Sample field photo of a damaged ceiling tile">
+  <rect width="800" height="500" fill="#ece7dc"/>
+  <g fill="#f7f4ee" stroke="#c9c1b2" stroke-width="6">
+    <path d="M40 40H250V200H40Z M270 40H480V200H270Z M500 40H760V200H500Z"/>
+    <path d="M40 220H250V400H40Z M500 220H760V400H500Z"/>
+  </g>
+  <path d="M270 220H480V400H270Z" fill="#d9c3a2" stroke="#a65a30" stroke-width="6"/>
+  <path d="M300 250L450 370M450 250L310 360" stroke="#8a5a32" stroke-width="8"/>
+  <rect x="0" y="420" width="800" height="80" fill="#142a31"/>
+  <text x="36" y="468" fill="#e7f3f0" font-family="Segoe UI, sans-serif" font-size="28">SAMPLE FIELD PHOTO · EXAM 104 CEILING</text>
+</svg>

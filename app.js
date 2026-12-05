@@ -1,24 +1,411 @@
-const paths={logo:'<path d="M3 19V9l9-5 9 5v10M3 14h18M8 19v-5m8 5v-5"/>',home:'<path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/>',work:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M9 5V3h6v2M8 11h8m-8 5h8"/>',plus:'<path d="M12 5v14M5 12h14"/>',spark:'<path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5zM19 3v4m-2-2h4"/>',more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',projects:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>',draw:'<path d="M4 3h12l4 4v14H4zM16 3v5h4M8 12h8v5H8z"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m3 0h3m-9 4h3"/>',log:'<path d="M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h4"/>',alert:'<path d="M12 3 2 20h20zM12 9v4m0 3v.5"/>',rfi:'<path d="M4 4h16v12H9l-5 5zM10 8a2 2 0 1 1 3 2c-1 1-1 1-1 2m0 2h.01"/>',change:'<path d="M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4"/>',check:'<path d="m5 12 4 4L19 6"/>',search:'<circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/>',arrow:'<path d="m9 6 6 6-6 6"/>',back:'<path d="m14 6-6 6 6 6"/>',camera:'<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="4"/><path d="m8 6 2-3h4l2 3"/>',users:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3m2-15a3 3 0 0 1 0 6m1 3a5 5 0 0 1 3 5"/>',download:'<path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/>'};const I=n=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${paths[n]||paths.work}</svg>`;const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const seed={project:'P1',role:'PM',offline:false,pending:0,seq:50,projects:[{id:'P1',name:'Riverside Medical Center',loc:'Macon, GA',phase:'Interior build-out',progress:62,budget:2400000,pm:'Alex Morgan'},{id:'P2',name:'Oak Ridge Warehouse',loc:'Warner Robins, GA',phase:'Foundation',progress:24,budget:1250000,pm:'Alex Morgan'}],records:[{id:'ISS-014',p:'P1',type:'Issue',title:'Duct conflicts with beam',loc:'Level 2 · East corridor',owner:'Chris / Mechanical',due:'2026-12-03',status:'Blocked',body:'Duct route intersects structural beam at grid B3. Hold installation until design clarification.',sheet:'M-201',links:['RFI-007'],events:['Dec 2 · Chris reported field conflict','Dec 3 · Linked RFI-007; installation on hold']},{id:'RFI-007',p:'P1',type:'RFI',title:'Confirm duct offset at grid B3',loc:'Level 2 · East corridor',owner:'Design team',due:'2026-12-04',status:'Awaiting response',body:'Can the duct be offset below beam B3? Please confirm required clearance and revised routing. Reference M-201 Rev 3.',sheet:'M-201',links:['ISS-014','CE-003'],events:['Dec 2 · PM prepared RFI','Dec 3 · Sent to design team (sample history)']},{id:'CE-003',p:'P1',type:'Change',title:'Potential duct reroute cost',loc:'Level 2 · East corridor',owner:'Alex / PM',due:'2026-12-07',status:'Draft',body:'Possible additional labor and fittings; pending RFI response. Not an approved change order.',amount:4200,links:['RFI-007'],events:['Dec 3 · Potential exposure recorded']},{id:'SUB-012',p:'P1',type:'Submittal',title:'Fire-rated door hardware',loc:'Level 1 · Lobby',owner:'Design team',due:'2026-12-05',status:'In review',body:'Review hardware package against specification 08 71 00. Sample review register only.',links:[],events:['Dec 1 · Package received']},{id:'TSK-021',p:'P1',type:'Task',title:'Verify corridor wall backing',loc:'Level 2 · East corridor',owner:'Sam / Carpentry',due:'2026-12-04',status:'Open',body:'Verify blocking before drywall closure. Capture photo evidence.',links:[],events:['Dec 2 · Assigned to carpentry']},{id:'PUN-008',p:'P1',type:'Punch',title:'Replace damaged ceiling tile',loc:'Level 1 · Exam room 104',owner:'Sam / Carpentry',due:'2026-12-08',status:'Open',body:'Tile damaged during above-ceiling work. Verify replacement before closure.',links:[],events:['Dec 3 · Added during walk']},{id:'LOG-004',p:'P1',type:'Daily log',title:'Thursday field report',loc:'Site-wide',owner:'Jordan / Superintendent',due:'2026-12-03',status:'Completed',body:'18 workers on site. Framing complete in exam rooms 101–104. Mechanical rough-in delayed at B3. No incidents reported in submitted notes.',crew:18,hours:144,links:['ISS-014'],events:['Dec 3 · Report completed']},{id:'LOG-005',p:'P1',type:'Daily log',title:'Friday field report',loc:'Site-wide',owner:'Jordan / Superintendent',due:'2026-12-04',status:'Draft',body:'Drywall crew on level 1; awaiting mechanical clearance at B3.',crew:12,hours:96,links:[],events:['Dec 4 · Draft created']},{id:'TSK-031',p:'P2',type:'Task',title:'Confirm rebar inspection',loc:'Foundation · Bay A',owner:'Jordan / Superintendent',due:'2026-12-04',status:'Open',body:'Coordinate inspection before concrete pour.',links:[],events:['Dec 3 · Assigned']},{id:'LOG-031',p:'P2',type:'Daily log',title:'Foundation field report',loc:'Site-wide',owner:'Jordan / Superintendent',due:'2026-12-04',status:'Draft',body:'Rebar installation underway.',links:[],events:['Dec 4 · Draft created']} ]};
-let S;try{S=JSON.parse(localStorage.getItem('faber-v1'))||structuredClone(seed)}catch{S=structuredClone(seed)}let view='home',filter='All',query='',selected='',sheet='M-201',rev='3',draft=null,photo=null,linked='',captureKind='Issue';const app=document.getElementById('app');const types=['Issue','RFI','Task','Punch','Submittal','Change','Daily log'];const typeIcons={'Issue':'alert','RFI':'rfi','Task':'check','Punch':'check','Submittal':'draw','Change':'change','Daily log':'log'};const navs=[['home','home','Today'],['projects','projects','Projects'],['work','work','Work queue'],['capture','plus','Capture'],['drawings','draw','Drawings'],['logs','log','Daily logs'],['schedule','calendar','Lookahead'],['integrations','change','Integrations'],['more','more','More']];const project=()=>S.projects.find(p=>p.id===S.project)||S.projects[0];const records=()=>S.records.filter(r=>r.p===S.project);const active=r=>!['Completed','Closed','Approved','Resolved'].includes(r.status);const overdue=r=>active(r)&&r.due<'2026-12-04'&&r.type!=='Daily log';const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n||0);const badge=r=>`<span class="pill ${overdue(r)||r.status==='Blocked'?'red':r.status==='Draft'?'amber':active(r)?'blue':'green'}">${E(overdue(r)?'Overdue':r.status)}</span>`;const save=(mutation=false)=>{if(mutation&&S.offline)S.pending++;try{localStorage.setItem('faber-v1',JSON.stringify(S))}catch{toast('Browser storage unavailable or full; session changes only.')} };let toastTimer;function toast(s){const t=document.getElementById('toast');t.textContent=s;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,3000)}function toggleOffline(){S.offline=!S.offline;let n=S.pending;if(!S.offline)S.pending=0;save();render();toast(S.offline?'Offline simulation enabled':`${n} simulated queued changes cleared. No server connected.`)}function go(v,f='All'){view=v;filter=f;query='';if(v==='capture'){draft=null;photo=null;linked='';captureKind='Issue'}render();window.scrollTo(0,0)}function openRecord(id){selected=id;view='detail';render();window.scrollTo(0,0)}function setProject(id){S.project=id;save();draft=null;go('home')}function item(r){return `<button class="item" onclick="openRecord('${E(r.id)}')"><span class="symbol">${I(typeIcons[r.type])}</span><span class="grow"><strong>${E(r.title)}</strong><span class="meta">${E(r.id)} · ${E(r.owner)} · ${E(r.loc)}</span></span>${badge(r)}${I('arrow')}</button>`}function head(k,t,d,action=''){return `<div class="head"><div><div class="eyebrow">${k}</div><h1>${t}</h1><p class="muted">${d}</p></div>${action}</div>`}const button=(text,action,icon='',kind='')=>`<button class="btn ${kind}" onclick="${action}">${icon?I(icon):''}${text}</button>`;const panel=(title,inner,link='')=>`<section class="panel"><div class="sectionhead"><h2>${title}</h2>${link}</div>${inner}</section>`;const list=rs=>rs.length?rs.map(item).join(''):'<div class="empty">No matching records.</div>';const linkBtn=(t,act)=>`<button class="link" onclick="${act}">${t} ›</button>`;
-function home(){const rs=records(),a=rs.filter(active),attention=a.filter(r=>r.status==='Blocked'||overdue(r)||['Awaiting response','In review'].includes(r.status)),log=rs.find(r=>r.type==='Daily log'&&r.status==='Draft');let role=S.role, title=role==='PM'?'Good evening, Alex':role==='Superintendent'?'Your site, today':'Your trade work, today';let priorities=role==='Subcontractor'?a.filter(r=>['Task','Punch','Issue'].includes(r.type)):role==='Superintendent'?a.filter(r=>['Issue','Daily log','Task','Punch'].includes(r.type)):attention;return head('FRIDAY · DEC 4, 2026',title,E(project().name)+' · '+E(project().phase),button('Capture',"go('capture')",'plus'))+`<div class="banner"><div><div class="eyebrow">${I('work')} &nbsp; PROJECT STATUS · DEMO</div><h2>${attention.length?attention.length+' items need your attention.':'Your queue is looking clear.'}</h2><p>${S.project==='P1'&&a.some(r=>r.id==='ISS-014')?'Mechanical work at grid B3 is waiting on design clarification. Review the linked RFI and potential cost exposure before the next activity.':'Review open work and confirm upcoming dependencies with your team.'}</p></div>${button('Review work',"go('work')",'work')}</div><div class="metrics">${[['Open work',a.length,'work','All'],['Overdue',a.filter(overdue).length,'alert','Overdue'],['Open RFIs',a.filter(r=>r.type==='RFI').length,'rfi','RFI'],['Daily drafts',a.filter(r=>r.type==='Daily log').length,'log','Daily log']].map(([t,n,i,f])=>`<button class="metric" onclick="go('work','${f}')">${I(i)}<span class="num">${n}</span><small>${t}</small></button>`).join('')}</div><div class="columns"><div>${panel(role==='PM'?'Needs attention':'Your work preview',list(priorities),linkBtn('All work',"go('work')"))}${panel('Project snapshot',`<div class="labelrow"><strong>${E(project().phase)}</strong><span class="pill green">${project().progress}% reported</span></div><div class="progress"><span style="width:${project().progress}%"></span></div><small>Sample baseline budget: ${money(project().budget)} · not a live cost ledger</small><div class="actions">${button('View lookahead',"go('schedule')",'calendar','secondary')}</div>`)}</div><div>${panel('Quick actions',`<div class="tilegrid">${[['Issue','alert'],['Daily log','log'],['RFI','rfi'],['Punch','check']].map(([t,i])=>`<button class="tile" onclick="newCapture('${t}')">${I(i)}<strong>${t==='Daily log'?'Daily report':'New '+t.toLowerCase()}</strong><small>Capture or draft</small></button>`).join('')}</div>`)}${panel('Daily report',log?item(log):'<p class="muted">No draft daily report.</p>',linkBtn('All logs',"go('logs')"))}${panel('Project context',`<p class="muted">${E(project().loc)} · PM: ${E(project().pm)}</p><div class="actions">${button('Drawings',"go('drawings')",'draw','secondary')}${button('Team',"go('team')",'users','secondary')}</div>`)}</div></div>`}
-function work(){let rs=records();if(filter==='Overdue')rs=rs.filter(overdue);else if(filter==='Open')rs=rs.filter(active);else if(filter!=='All')rs=rs.filter(r=>r.type===filter);if(query)rs=rs.filter(r=>[r.title,r.id,r.owner,r.loc,r.body].join(' ').toLowerCase().includes(query.toLowerCase()));return head('PROJECT WORKSPACE','Work queue','Track the work, not the module.',button('New record',"go('capture')",'plus'))+`<div class="search">${I('search')}<input id="q" value="${E(query)}" placeholder="Search title, ID, trade or location" oninput="searchWork(this.value)" aria-label="Search work"></div><div class="filterbar">${['All','Open','Overdue',...types].map(t=>`<button class="chip ${filter===t?'active':''}" onclick="setFilter('${t}')">${t}</button>`).join('')}</div>${panel(`${rs.length} record${rs.length===1?'':'s'}`,list(rs))}`};function searchWork(q){query=q;render();const x=document.getElementById('q');x.focus();x.setSelectionRange(q.length,q.length)}function setFilter(f){filter=f;render()}
-function detail(){let r=records().find(x=>x.id===selected);if(!r)return head('RECORD','Not found','Switch to the correct project.');return `<button class="back" onclick="go('work')">${I('back')} Work queue</button>`+head(E(r.id)+' · '+E(r.type),E(r.title),E(r.loc))+`<div class="columns"><div>${panel('Record details',`${badge(r)}<div class="facts"><div><small>Assigned to</small><strong>${E(r.owner)}</strong></div><div><small>Due date</small><strong>${E(r.due)}</strong></div>${r.amount!=null?`<div><small>Potential exposure</small><strong>${money(r.amount)}</strong></div>`:''}${r.crew!=null?`<div><small>Workers / labor hours</small><strong>${E(r.crew)} / ${E(r.hours??0)}</strong></div>`:''}</div><p class="wrap" style="white-space:pre-wrap">${E(r.body)}</p>${r.photo?`<div class="divider"></div><img class="photopreview" src="${E(r.photo)}" alt="Locally attached field photo">`:''}<div class="divider"></div><div class="formgrid"><div class="field"><label for="status">Update status</label><select id="status">${[...new Set([r.status,'Draft','Open','In review','Awaiting response','Blocked','Resolved','Completed','Closed','Approved'])].map(v=>`<option ${v===r.status?'selected':''}>${v}</option>`).join('')}</select></div><div class="field"><label for="owner">Assignee</label><input id="owner" value="${E(r.owner)}"></div></div>${button('Save update','updateRecord()','check')}${r.type==='RFI'||r.type==='Change'||r.type==='Submittal'?'<p class="footnote">Status changes are local only; no external communication or contractual approval occurs.</p>':''}`)}${panel('Activity',`<div class="timeline">${(r.events||[]).map(e=>`<div class="event">${E(e)}</div>`).join('')}</div>`)}</div><div>${panel('Linked work',list((r.links||[]).map(id=>records().find(x=>x.id===id)).filter(Boolean))+`<div class="actions">${button('Draft linked RFI',"linkedCapture('RFI')",'rfi','ghost')}${button('Log change event',"linkedCapture('Change')",'change','secondary')}${button('Linked task',"linkedCapture('Task')",'check','secondary')}</div>`)}${panel('Drawing reference',r.sheet?`<button class="item" onclick="showSheet('${E(r.sheet)}')">${I('draw')}<span class="grow"><strong>${E(r.sheet)}</strong><small>Open sample sheet</small></span>${I('arrow')}</button>`:'<p class="muted">No drawing linked.</p>')}</div></div>`};function updateRecord(){let r=records().find(x=>x.id===selected);r.status=document.getElementById('status').value;r.owner=document.getElementById('owner').value.trim()||r.owner;r.events.push('Demo update · '+r.status+' · '+r.owner);save(true);render();toast('Record updated locally')}
-function newCapture(t){go('capture');captureKind=t;render()}function linkedCapture(t){let r=records().find(x=>x.id===selected);newCapture(t);linked=r.id;document.getElementById('notes').value=r.body;document.getElementById('location').value=r.loc;document.getElementById('sheetref').value=r.sheet||'';toast('Linked to '+r.id)}
-function capture(){return head('FIELD CAPTURE','Capture once','Turn a field observation into a reviewable record.')+`<div class="columns"><div>${panel('1 · Field notes',`<div class="field"><label for="kind">Record type</label><select id="kind" onchange="captureKind=this.value">${types.map(t=>`<option ${captureKind===t?'selected':''}>${t}</option>`).join('')}</select></div><div class="field"><label for="notes">What happened?</label><textarea id="notes" placeholder="Describe what you saw, who was involved, where it happened, and what is needed next."></textarea></div><div class="actions" style="margin:0 0 15px">${button('Use sample field note','sampleNote()','log','secondary')}</div><div class="formgrid"><div class="field"><label for="location">Location</label><input id="location" placeholder="Level 2 · Grid B3"></div><div class="field"><label for="sheetref">Drawing reference</label><input id="sheetref" placeholder="M-201"></div></div><div class="field"><label for="photo">Attach field photo (optional, local only)</label><input id="photo" type="file" accept="image/*" onchange="loadPhoto(this)"><div id="photoView"></div></div><div class="actions">${button('Prepare draft','makeDraft()','work')}</div><p class="footnote">Phone keyboard dictation can be used in the notes field. No AI is required.</p>`)}<div id="draftBox"></div></div><div>${panel('Capture principles',`<div class="stack"><div class="note"><strong>01 / Document</strong><p>Capture the original notes and evidence.</p></div><div class="note"><strong>02 / Structure</strong><p>Choose a record type and complete the structured draft.</p></div><div class="note"><strong>03 / Review</strong><p>Confirm responsibility, dates and content before saving. Nothing is automatically sent.</p></div></div>`)}${panel('Try this scenario',`<p>Report a duct clash at grid B3. Review the draft RFI, save it, then open it in the work queue and create a linked change event.</p>`)}</div></div>`}
-function sampleNote(){document.getElementById('notes').value=S.project==='P1'?'Mechanical crew found the duct clashes with beam B3 in the east corridor. Need design team to confirm a revised route. Installation is on hold.': 'Rebar inspection must be confirmed before the scheduled concrete pour.';document.getElementById('location').value=S.project==='P1'?'Level 2 · East corridor':'Foundation · Bay A';document.getElementById('sheetref').value=S.project==='P1'?'M-201':'S-101';document.getElementById('kind').value='RFI';captureKind='RFI'}function loadPhoto(input){let file=input.files[0];if(!file)return;if(file.size>1500000){input.value='';photo=null;document.getElementById('photoView').innerHTML='';toast('Use a photo under 1.5 MB for this local demo.');return}const fr=new FileReader();fr.onload=()=>{if(!/^data:image\/(png|jpeg|webp|gif);/i.test(fr.result)){toast('Use JPEG, PNG, WebP or GIF.');return}photo=fr.result;document.getElementById('photoView').innerHTML=`<img class="photopreview" src="${E(photo)}" alt="Selected field evidence">`};fr.readAsDataURL(file)}
-function makeDraft(){let n=document.getElementById('notes').value.trim();if(!n){toast('Enter field notes first.');return}let t=document.getElementById('kind').value,loc=document.getElementById('location').value.trim(),sh=document.getElementById('sheetref').value.trim();draft={type:t,title:n.split(/[.!?\n]/)[0].slice(0,85),body:n,raw:n,loc,sheet:sh,owner:'',due:'',linked,photo};showDraft()}
-function showDraft(){let d=draft;document.getElementById('draftBox').innerHTML=panel('2 · Review draft',`<div class="airesult"><div class="labelrow">${I('work')}<strong>Manual draft</strong><span class="pill amber">Needs review</span></div><p class="muted">Source: your original field note${d.sheet?' · user-entered sheet '+E(d.sheet):''}${d.linked?' · '+E(d.linked):''}. No document was analyzed.</p></div><div class="field"><label for="dt">Title</label><input id="dt" value="${E(d.title)}"></div><div class="field"><label for="db">Description</label><textarea id="db">${E(d.body)}</textarea></div><div class="formgrid"><div class="field"><label for="do">Responsible party *</label><input id="do" value="${E(d.owner)}" placeholder="Confirm assignee"></div><div class="field"><label for="dd">Due date *</label><input id="dd" type="date" value="${E(d.due)}"></div></div>${d.type==='Change'?'<div class="field"><label for="amount">Estimated exposure ($, optional)</label><input id="amount" type="number" min="0" placeholder="Not approved"></div>':''}${d.type==='Daily log'?'<div class="formgrid"><div class="field"><label for="crew">Crew count (optional)</label><input id="crew" type="number" min="0"></div><div class="field"><label for="hours">Labor hours (optional)</label><input id="hours" type="number" min="0"></div></div>':''}<div class="notice">Verify location, drawing revision, assignee, dates and scope. This creates a local draft only.</div>${button('Confirm & save draft','saveDraft()','check')}`);document.getElementById('draftBox').scrollIntoView({behavior:'smooth',block:'nearest'})}
-function saveDraft(){let get=id=>document.getElementById(id)?.value?.trim()||'',title=get('dt'),body=get('db'),owner=get('do'),due=get('dd');if(!title||!body||!owner||!due){toast('Title, description, assignee and due date are required.');return}for(let k of ['amount','crew','hours'])if(get(k)&&(!Number.isFinite(+get(k))||+get(k)<0)){toast('Enter valid nonnegative numbers.');return}let d=draft,prefix={'Issue':'ISS','RFI':'RFI','Task':'TSK','Punch':'PUN','Submittal':'SUB','Change':'CE','Daily log':'LOG'}[d.type],id=prefix+'-'+String(++S.seq).padStart(3,'0');let r={id,p:S.project,type:d.type,title,body,raw:d.raw,loc:d.loc||'Not specified',sheet:d.sheet,owner,due,status:'Draft',links:d.linked?[d.linked]:[],photo:d.photo,events:['Demo · '+'Manual draft created']};for(let k of ['amount','crew','hours'])if(get(k))r[k]=+get(k);if(d.linked){let parent=records().find(x=>x.id===d.linked);if(parent){parent.links.push(id);parent.events.push('Demo · Linked '+id)}}S.records.unshift(r);save(true);draft=null;photo=null;openRecord(id);toast('Draft saved locally · '+id)}
-function projects(){return head('PORTFOLIO','Projects','Switch between sample jobs.')+`<div class="tilegrid">${S.projects.map(p=>`<button class="panel projectcard ${p.id===S.project?'active':''}" onclick="setProject('${p.id}')" style="text-align:left"><div class="topline"><span class="pill green">Active</span>${I('projects')}</div><h2>${E(p.name)}</h2><small>${E(p.loc)} · ${E(p.phase)}</small><div class="progress"><span style="width:${p.progress}%"></span></div><small>${p.progress}% reported · ${S.records.filter(r=>r.p===p.id&&active(r)).length} open records</small></button>`).join('')}</div>`}
-function drawings(){let sheets=S.project==='P1'?[['M-201','Mechanical · Level 2','3'],['A-102','Architectural · Level 1','2'],['S-101','Structural · Grid plan','1']]:[['S-101','Foundation plan','1']];return head('DOCUMENT CONTROL','Drawings','Current revision first. Sample plan viewer.')+panel('Published sheets',sheets.map(([id,t,r])=>`<button class="item" onclick="showSheet('${id}')"><span class="symbol">${I('draw')}</span><span class="grow"><strong>${id} · ${t}</strong><small>Revision ${r} · published</small></span><span class="pill green">Current</span>${I('arrow')}</button>`).join(''))+`<p class="footnote">Schematic demo only, not actual construction drawings. PDF upload, markup, approval and version comparison require implementation.</p>`}
-function showSheet(id){sheet=id;rev=id==='M-201'?'3':id==='A-102'?'2':'1';view='sheet';render();window.scrollTo(0,0)}function sheetView(){let current=sheet==='M-201'?'3':sheet==='A-102'?'2':'1',isCurrent=rev===current;return `<button class="back" onclick="go('drawings')">${I('back')} Drawings</button>`+head('SAMPLE SCHEMATIC',E(sheet),'Revision '+E(rev)+' · not for construction')+`<div class="columns"><div>${panel('Drawing preview',`<div class="labelrow"><span class="pill ${isCurrent?'green':'red'}">${isCurrent?'Current revision':'Superseded — do not build'}</span>${current!=='1'?`<button class="chip" onclick="rev=rev==='${current}'?'${+current-1}':'${current}';render()">${isCurrent?'View prior revision':'Return to current'}</button>`:''}</div><div class="sheet" style="margin-top:12px"><svg viewBox="0 0 600 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fictional plan with corridor and gridlines"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#e0e9e7"/></pattern></defs><rect width="600" height="420" fill="url(#grid)"/><g stroke="#4f6b70" fill="none" stroke-width="3"><path d="M55 55H545V350H55Z M55 160H545M55 245H545M180 55V160M310 55V160M430 55V160M180 245V350M310 245V350M430 245V350"/><path d="M82 160v-22h24m90 22v-22h24m102 22v-22h24m96 22v-22h24M82 245v22h24m90-22v22h24m102-22v22h24m96-22v22h24" stroke-width="2"/></g><g stroke="#b3c7c4" stroke-dasharray="5 5"><path d="M180 35V375M310 35V375M430 35V375M35 160H570M35 245H570"/></g><g font-family="sans-serif" font-size="13" fill="#536c70"><text x="170" y="28">1</text><text x="300" y="28">2</text><text x="420" y="28">3</text><text x="24" y="165">B</text><text x="24" y="250">C</text><text x="75" y="100">ROOM 201</text><text x="205" y="100">ROOM 202</text><text x="335" y="100">ROOM 203</text><text x="190" y="232">EAST CORRIDOR</text><text x="65" y="390">${E(sheet)}  |  REV ${E(rev)}  |  CONCEPT ONLY</text></g>${sheet==='M-201'?`<path d="M85 190H${isCurrent?'430':'480'}V220H515" fill="none" stroke="#087d70" stroke-width="13" opacity=".65"/><path d="M430 166V240" stroke="#a65a30" stroke-width="8"/>`:''}</svg>${sheet==='M-201'&&isCurrent?'<button class="pin" style="left:69%;top:39%" onclick="openRecord(\'ISS-014\')" aria-label="Open duct clash issue">1</button>':''}</div><p class="footnote">${sheet==='M-201'&&isCurrent?'Tap pin 1 to open the linked field issue.':'Illustrative geometry only.'}</p>` )}</div><div>${panel('Related records',list(records().filter(r=>r.sheet===sheet)))}${panel('Revision information',`<p class="muted">${isCurrent?'Current sample revision.':'Older sample revision. New field work should use the current published sheet.'}</p>`)}</div></div>`}
-function logs(){return head('FIELD REPORTING','Daily logs','Review work, crew and delays in one place.',button('New log',"newCapture('Daily log')",'plus'))+panel('Project reports',list(records().filter(r=>r.type==='Daily log')))+`<p class="footnote">Drafts and completed logs are sample records; no signed reports or weather integration.</p>`}
-function schedule(){let rows=S.project==='P1'?[['Mechanical rough-in','Dec 2–7','At risk','ISS-014'],['Drywall closure','Dec 7–10','Dependent','TSK-021'],['Ceiling tile replacement','Dec 8','Planned','PUN-008'],['Door hardware installation','Dec 9–11','Review pending','SUB-012']]:[['Rebar inspection','Dec 4','Pending','TSK-031'],['Concrete placement','Dec 7','Dependent','TSK-031']];return head('NEXT 14 DAYS','Lookahead','Sample milestones and related blockers.')+panel('Upcoming work',rows.map(([t,d,s,id])=>`<button class="item" onclick="openRecord('${id}')"><span class="symbol">${I('calendar')}</span><span class="grow"><strong>${t}</strong><small>${d} · ${id}</small></span><span class="pill ${s==='At risk'?'red':'amber'}">${s}</span>${I('arrow')}</button>`).join(''))+`<div class="notice">Illustrative dependencies only. This does not calculate the critical path, float or revised completion dates.</div>`}
-function integrations(){return head('OPTIONAL · MCP FEASIBILITY','Integrations','Connect external assistants to Faber through a future secured MCP endpoint.')+`<div class="columns"><div>${panel('External assistants',`<div class="notice">Concept only. No server, account connection or AI model is running. The previews below use local fictional records.</div><div class="stack" style="margin-top:12px"><div class="note"><strong>Claude</strong><p>Remote custom connector · proposed</p></div><div class="note"><strong>ChatGPT</strong><p>Custom MCP plugin / connector · plan and workspace dependent</p></div></div><div class="divider"></div><small>Illustrative endpoint (not live)</small><p><code>https://api.example.com/mcp</code></p>`)}${panel('Explore proposed read-only tools',`<div class="field"><label for="mcpTool">Tool</label><select id="mcpTool"><option value="list_projects">list_projects</option><option value="get_project_summary">get_project_summary</option><option value="search_work_items">search_work_items</option><option value="list_drawings">list_drawings</option><option value="list_daily_logs">list_daily_logs</option><option value="get_work_item">get_work_item</option></select></div><div class="field"><label for="mcpQuery">Filter / record ID (optional)</label><input id="mcpQuery" placeholder="RFI, duct, or ISS-014"></div>${button('Preview tool response','previewTool()','work')}<div id="mcpResult"></div>`)}</div><div>${panel('Example questions for an external assistant',`<div class="stack"><div class="note">What RFIs are overdue on Riverside?</div><div class="note">Summarize open issues and potential change exposure.</div><div class="note">Which drawing revisions are current?</div><div class="note">Prepare a weekly update from daily logs.</div></div>`)}${panel('Production boundaries',`<p>Start read-only with OAuth, tenant and project access checks, bounded results and record references. Use the same application services as the REST API. No direct database access by the model.</p><p class="muted">Creating or modifying records is a later, separately authorized capability. Built-in AI is outside MVP scope.</p>`)}</div></div>`}
-function previewTool(){const tool=document.getElementById('mcpTool').value,q=document.getElementById('mcpQuery').value.trim().toLowerCase(),rs=records(),a=rs.filter(active);const brief=r=>({id:r.id,type:r.type,title:r.title,status:r.status,owner:r.owner,due:r.due,drawing:r.sheet||null,links:r.links||[],...(r.amount!=null?{potentialExposure:r.amount}:{})});let result;if(tool==='list_projects')result=S.projects.map(p=>({id:p.id,name:p.name}));else if(tool==='get_project_summary')result={projectId:S.project,name:project().name,openWork:a.length,overdue:a.filter(overdue).length,openRFIs:a.filter(r=>r.type==='RFI').length,potentialChangeExposure:a.filter(r=>r.type==='Change').reduce((n,r)=>n+(r.amount||0),0),sourceIds:a.map(r=>r.id)};else if(tool==='list_drawings')result=Array.from(new Set(rs.map(r=>r.sheet).filter(Boolean))).map(id=>({id,source:'Referenced sample sheet; revision not asserted'}));else if(tool==='list_daily_logs')result=rs.filter(r=>r.type==='Daily log').map(brief);else if(tool==='get_work_item'){let r=rs.find(r=>r.id.toLowerCase()===q);result=r?{...brief(r),description:r.body}: {message:'Enter an exact record ID from this project.'}}else result=rs.filter(r=>!q||[r.id,r.type,r.title,r.status,r.owner].join(' ').toLowerCase().includes(q)).map(brief);document.getElementById('mcpResult').innerHTML=`<div class="airesult"><strong>Local mock response · ${E(tool)}</strong><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;margin-bottom:0">${E(JSON.stringify({projectId:S.project,data:result},null,2))}</pre></div>`}
-function team(){return head('PROJECT DIRECTORY','Team','Example collaborators and responsibilities.')+panel('Project contacts',[['Alex Morgan','Project manager','AM'],['Jordan Lee','Superintendent','JL'],['Chris Patel','Mechanical subcontractor','CP'],['Sam Rivera','Carpentry subcontractor','SR'],['Design team','Architect / engineer','DT']].map(([n,r,i])=>`<div class="item"><span class="avatar">${i}</span><span class="grow"><strong>${n}</strong><small>${r}</small></span></div>`).join(''))+`<p class="footnote">No invitations, authentication or actual role enforcement. Role selector changes the home view only.</p>`}
-function more(){return head('WORKSPACE','More','Project tools and demo settings.')+`<div class="tilegrid">${[['projects','projects','Projects'],['drawings','draw','Drawings'],['logs','log','Daily logs'],['schedule','calendar','Lookahead'],['team','users','Team'],['integrations','change','Integrations'],['settings','more','Demo controls']].map(([v,i,t])=>`<button class="tile" onclick="go('${v}')">${I(i)}<strong>${t}</strong></button>`).join('')}</div>`}
-function settings(){return head('PROTOTYPE ONLY','Demo controls','Manage local sample data and connectivity simulation.')+panel('Connectivity',`<p>${S.offline?'Offline simulation is active.':'Online simulation is active.'} ${S.pending} queued changes. This does not communicate with a server.</p><div class="actions">${button(S.offline?'Simulate reconnect':'Simulate offline','toggleOffline()','change','secondary')}</div>`)+panel('Local data',`<p>Records are saved in this browser where local storage is available. Do not use real project information. Export a JSON file for review or reset the demo.</p><div class="actions">${button('Export JSON','exportData()','download','secondary')}${button('Reset sample data','resetData()','','danger')}</div>`)+panel('Scope',`<p>Interactive UI only. The role selector is for discovery, not security. All projects, people and amounts are fictional. No server, live MCP connection, cloud sync or actual contract approvals. Faber is an internal working name, not a cleared commercial brand.</p>`)}function exportData(){const url=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='faber-demo.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Local export prepared')}function resetData(){if(!confirm('Reset all demo records to the original sample data?'))return;S=structuredClone(seed);save();go('home');toast('Sample data reset')}
-function render(){let pages={home,work,detail,capture,projects,drawings,sheet:sheetView,logs,schedule,integrations,team,more,settings};document.getElementById('sideNav').innerHTML=navs.map(([v,i,t])=>`<button class="${view===v?'active':''} ${v==='integrations'?'ai':''}" onclick="go('${v}')">${I(i)}${t}</button>`).join('');document.getElementById('bottomNav').innerHTML=[navs[0],navs[2],navs[3],navs[4],navs[8]].map(([v,i,t])=>`<button class="${(view===v||v==='work'&&view==='detail'||v==='more'&&['projects','drawings','sheet','logs','schedule','team','integrations','settings'].includes(view))?'active':''} ${v==='capture'?'capture':''}" onclick="go('${v}')">${I(i)}${v==='work'?'Work':t}</button>`).join('');let p=document.getElementById('projectSelect');p.innerHTML=S.projects.map(p=>`<option value="${p.id}" ${p.id===S.project?'selected':''}>${E(p.name)}</option>`).join('');document.getElementById('roleSelect').value=S.role;let s=document.getElementById('sync');s.className='sync '+(S.offline?'off':'');s.innerHTML=`<span class="dot"></span>${S.offline?'Offline · '+S.pending:'Demo online'}`;s.setAttribute('aria-label',S.offline?'Offline simulation, '+S.pending+' pending changes. Toggle online.':'Online simulation. Toggle offline.');app.innerHTML=(pages[view]||home)();if(view==='capture'&&draft)showDraft()}
-document.getElementById('brandIcon').innerHTML=I('logo');document.getElementById('mobileIcon').innerHTML=I('logo');document.getElementById('projectIcon').innerHTML=I('projects');document.getElementById('projectSelect').onchange=e=>setProject(e.target.value);document.getElementById('roleSelect').onchange=e=>{S.role=e.target.value;save();go('home')};render();
+const paths = {
+  logo: '<path d="M3 19V9l9-5 9 5v10M3 14h18M8 19v-5m8 5v-5"/>',
+  home: '<path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/>',
+  work: '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M9 5V3h6v2M8 11h8m-8 5h8"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  more: '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',
+  projects: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>',
+  draw: '<path d="M4 3h12l4 4v14H4zM16 3v5h4M8 12h8v5H8z"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m3 0h3m-9 4h3"/>',
+  log: '<path d="M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h4"/>',
+  alert: '<path d="M12 3 2 20h20zM12 9v4m0 3v.5"/>',
+  rfi: '<path d="M4 4h16v12H9l-5 5zM10 8a2 2 0 1 1 3 2c-1 1-1 1-1 2m0 2h.01"/>',
+  change: '<path d="M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4"/>',
+  check: '<path d="m5 12 4 4L19 6"/>',
+  search: '<circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/>',
+  arrow: '<path d="m9 6 6 6-6 6"/>',
+  back: '<path d="m14 6-6 6 6 6"/>',
+  users: '<circle cx="9" cy="8" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3m2-15a3 3 0 0 1 0 6m1 3a5 5 0 0 1 3 5"/>'
+};
+const I = n => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${paths[n] || paths.work}</svg>`;
+const E = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+const typeIcons = { Issue: "alert", RFI: "rfi", Task: "check", Punch: "check", Submittal: "draw", Change: "change", "Daily log": "log" };
+const closed = ["Completed", "Answered", "Closed", "Approved", "Accepted"];
+const roleNav = {
+  PM: ["home", "projects", "work", "capture", "drawings", "logs", "schedule", "integrations", "more"],
+  Superintendent: ["home", "projects", "work", "capture", "drawings", "logs", "schedule", "more"],
+  Subcontractor: ["home", "projects", "work", "capture", "drawings", "more"]
+};
+const roleViews = {
+  PM: ["home", "projects", "work", "detail", "capture", "drawings", "sheet", "logs", "schedule", "integrations", "team", "more", "outbox"],
+  Superintendent: ["home", "projects", "work", "detail", "capture", "drawings", "sheet", "logs", "schedule", "team", "more", "outbox"],
+  Subcontractor: ["home", "projects", "work", "detail", "capture", "drawings", "sheet", "team", "more", "outbox"]
+};
+const navMeta = {
+  home: ["home", "Today"],
+  projects: ["projects", "Projects"],
+  work: ["work", "Work queue"],
+  capture: ["plus", "Capture"],
+  drawings: ["draw", "Drawings"],
+  logs: ["log", "Daily logs"],
+  schedule: ["calendar", "Lookahead"],
+  integrations: ["change", "Integrations"],
+  more: ["more", "More"]
+};
+const moreTiles = {
+  PM: [["projects", "projects", "Projects"], ["drawings", "draw", "Drawings"], ["logs", "log", "Daily logs"], ["schedule", "calendar", "Lookahead"], ["team", "users", "Team"], ["integrations", "change", "Integrations"], ["outbox", "change", "Offline sample"]],
+  Superintendent: [["projects", "projects", "Projects"], ["drawings", "draw", "Drawings"], ["logs", "log", "Daily logs"], ["schedule", "calendar", "Lookahead"], ["team", "users", "Team"], ["outbox", "change", "Offline sample"]],
+  Subcontractor: [["projects", "projects", "Projects"], ["drawings", "draw", "Drawings"], ["team", "users", "Team"], ["outbox", "change", "Offline sample"]]
+};
+
+const ui = { project: "P1", role: "PM", view: "home", filter: "All", query: "", selected: "", sheet: "M-201", rev: "3", captureStep: 0, offline: false, tool: "summary" };
+
+const person = id => DATA.people.find(p => p.id === id);
+const project = () => DATA.projects.find(p => p.id === ui.project) || DATA.projects[0];
+const actor = () => person(ui.role === "Subcontractor" ? project().sub : ui.role === "Superintendent" ? "JL" : "AM");
+const record = id => DATA.records.find(r => r.id === id);
+const isOpen = r => !closed.includes(r.status);
+const isOverdue = r => isOpen(r) && r.type !== "Daily log" && r.due < DATA.scenarioDate;
+const money = n => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(n || 0);
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+function pretty(iso) {
+  if (!iso) return "";
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${months[m - 1]} ${d}, ${y}`;
+}
+function addDays(iso, n) {
+  const [y, m, d] = iso.split("-").map(Number);
+  const dt = new Date(y, m - 1, d + n);
+  return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+}
+function weekday(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return weekdays[new Date(y, m - 1, d).getDay()];
+}
+function ownerLabel(r) {
+  const p = person(r.owner);
+  return p ? `${p.name}${p.trade ? " · " + p.trade : ""}` : r.owner;
+}
+function projectRecords() {
+  return DATA.records.filter(r => r.project === ui.project);
+}
+function visibleRecords() {
+  const rs = projectRecords();
+  if (ui.role === "PM") return rs;
+  if (ui.role === "Superintendent") return rs.filter(r => ["Issue", "Daily log", "Task", "Punch"].includes(r.type));
+  return rs.filter(r => r.owner === project().sub && ["Issue", "Task", "Punch"].includes(r.type));
+}
+function drawing(id) {
+  return DATA.drawings.find(d => d.id === id && d.project === ui.project) || DATA.drawings.find(d => d.id === id);
+}
+function exposure(rs) {
+  return rs.filter(r => r.type === "Change").reduce((n, r) => n + (r.details.lines || []).reduce((s, line) => s + line.amount, 0), 0);
+}
+
+const head = (k, t, d, action = "") => `<div class="head"><div><div class="eyebrow">${k}</div><h1>${t}</h1><p class="muted">${d}</p></div>${action}</div>`;
+const button = (text, action, icon = "", kind = "") => `<button class="btn ${kind}" onclick="${action}">${icon ? I(icon) : ""}${text}</button>`;
+const panel = (title, inner, link = "") => `<section class="panel"><div class="sectionhead"><h2>${title}</h2>${link}</div>${inner}</section>`;
+const linkBtn = (t, act) => `<button class="link" onclick="${act}">${t} ›</button>`;
+function badge(r) {
+  const label = isOverdue(r) ? "Overdue" : r.status;
+  const tone = isOverdue(r) || r.status === "Blocked" ? "red" : r.status === "Draft" || r.status === "In review" ? "amber" : isOpen(r) ? "blue" : "green";
+  return `<span class="pill ${tone}">${E(label)}</span>`;
+}
+function item(r) {
+  if (!r) return "";
+  return `<button class="item" onclick="openRecord('${E(r.id)}')"><span class="symbol">${I(typeIcons[r.type])}</span><span class="grow"><strong>${E(r.title)}</strong><span class="meta">${E(r.id)} · ${E(ownerLabel(r))} · ${E(r.loc)}</span></span>${badge(r)}${I("arrow")}</button>`;
+}
+const list = (rs, empty = "No matching records.") => rs.filter(Boolean).length ? rs.filter(Boolean).map(item).join("") : `<div class="empty">${empty}</div>`;
+function photoBlock(src, label) {
+  if (!src) return "";
+  return `<figure class="photoframe"><img src="${E(src)}" alt="${E(label || "Sample field photo")}"><figcaption>${E(label || "Sample field photo")}</figcaption></figure>`;
+}
+function facts(pairs) {
+  return `<div class="facts">${pairs.filter(pair => pair[1]).map(([k, v]) => `<div><small>${E(k)}</small><strong>${E(v)}</strong></div>`).join("")}</div>`;
+}
+
+function home() {
+  const p = project();
+  const story = p.home[ui.role];
+  const mine = visibleRecords();
+  const open = mine.filter(isOpen);
+  const metrics = ui.role === "PM"
+    ? [["Open work", open.length, "work", "Open"], ["Overdue", open.filter(isOverdue).length, "alert", "Overdue"], ["Change exposure", money(exposure(projectRecords())), "change", "Change"], ["Daily drafts", mine.filter(r => r.type === "Daily log" && r.status === "Draft").length, "log", "Daily log"]]
+    : ui.role === "Superintendent"
+      ? [["Open issues", open.filter(r => r.type === "Issue").length, "alert", "Issue"], ["Draft logs", mine.filter(r => r.type === "Daily log" && r.status === "Draft").length, "log", "Daily log"], ["Open tasks", open.filter(r => r.type === "Task").length, "check", "Task"], ["Open punch", open.filter(r => r.type === "Punch").length, "check", "Punch"]]
+      : [["My items", open.length, "work", "All"], ["Overdue", open.filter(isOverdue).length, "alert", "Overdue"], ["Tasks", open.filter(r => r.type === "Task").length, "check", "Task"], ["Issues", open.filter(r => r.type === "Issue").length, "alert", "Issue"]];
+  const draft = projectRecords().find(r => r.type === "Daily log" && r.status === "Draft") || projectRecords().find(r => r.type === "Daily log");
+  const focusSheet = record(story.records[0])?.sheet;
+  const tiles = ui.role === "PM"
+    ? [["capture", "plus", "Capture", "Walk the field note"], ["drawings", "draw", "Drawings", "Open the current sheet"], ["schedule", "calendar", "Lookahead", "Next two weeks"], ["integrations", "change", "Integrations", "Read a sample answer"]]
+    : ui.role === "Superintendent"
+      ? [["capture", "plus", "Capture", "Walk the field note"], ["logs", "log", "Daily logs", "Open the reports"], ["schedule", "calendar", "Lookahead", "Next two weeks"], ["drawings", "draw", "Drawings", "Open the current sheet"]]
+      : [["capture", "plus", "Capture", "Walk the field note"], ["drawings", "draw", "Drawings", "Open the current sheet"], ["work", "work", "My work", "Open the queue"]];
+  const offlineNote = ui.offline ? `<div class="notice">Offline sample is on. ${E(DATA.outbox[p.id].note)} ${linkBtn("Open the outbox", "go('outbox')")}</div>` : "";
+  const snapshot = ui.role === "PM"
+    ? `<div class="labelrow"><strong>${E(p.phase)}</strong><span class="pill green">${p.progress}% reported</span></div><div class="progress"><span style="width:${p.progress}%"></span></div><small>Sample baseline budget: ${money(p.budget)}</small><div class="actions">${button("View lookahead", "go('schedule')", "calendar", "secondary")}</div>`
+    : `<div class="labelrow"><strong>${E(p.phase)}</strong><span class="pill green">${p.progress}% reported</span></div><div class="progress"><span style="width:${p.progress}%"></span></div><small>${E(p.loc)}</small>`;
+  const sideSheet = focusSheet ? drawing(focusSheet) : null;
+  const side = ui.role === "Subcontractor"
+    ? panel("Your sheet", sideSheet ? `<button class="item" onclick="showSheet('${E(sideSheet.id)}')"><img class="thumb" src="${E(sideSheet.revisions.find(r => r.rev === sideSheet.currentRev).image)}" alt=""><span class="grow"><strong>${E(sideSheet.id)} · Rev ${E(sideSheet.currentRev)}</strong><small>${E(sideSheet.title)}</small></span>${I("arrow")}</button>` : "")
+    : `${panel("Daily report", draft ? item(draft) : "", linkBtn("All logs", "go('logs')"))}${panel("Project", snapshot)}`;
+  return head(DATA.scenarioLabel, E(story.greeting), `${E(p.name)} · ${E(p.phase)}`, button("Capture", "go('capture')", "plus"))
+    + `<div class="banner"><div><div class="eyebrow">${I("work")} &nbsp; ${E(story.kicker)}</div><h2>${E(story.title)}</h2><p>${E(story.body)}</p></div>${button("Open the first item", `openRecord('${story.records[0]}')`, "arrow")}</div>`
+    + offlineNote
+    + `<div class="metrics">${metrics.map(([t, n, icon, f]) => `<button class="metric" onclick="go('work','${f}')">${I(icon)}<span class="num">${n}</span><small>${t}</small></button>`).join("")}</div>`
+    + `<div class="columns"><div>${panel(ui.role === "PM" ? "Needs attention" : "On your list", list(story.records.map(record)), linkBtn("Work queue", "go('work')"))}</div><div>${panel("Walkthrough", `<div class="tilegrid">${tiles.map(([v, icon, t, s]) => `<button class="tile" onclick="go('${v}')">${I(icon)}<strong>${t}</strong><small>${s}</small></button>`).join("")}</div>`)}${side}</div></div>`;
+}
+
+function work() {
+  let rs = visibleRecords();
+  if (ui.filter === "Overdue") rs = rs.filter(isOverdue);
+  else if (ui.filter === "Open") rs = rs.filter(isOpen);
+  else if (ui.filter !== "All") rs = rs.filter(r => r.type === ui.filter);
+  if (ui.query) {
+    const q = ui.query.toLowerCase();
+    rs = rs.filter(r => [r.title, r.id, ownerLabel(r), r.loc, r.details.body, r.details.question].join(" ").toLowerCase().includes(q));
+  }
+  const types = ui.role === "Subcontractor" ? ["Issue", "Task", "Punch"] : ui.role === "Superintendent" ? ["Issue", "Task", "Punch", "Daily log"] : ["Issue", "RFI", "Task", "Punch", "Submittal", "Change", "Daily log"];
+  return head("PROJECT WORKSPACE", ui.role === "Subcontractor" ? "My work" : "Work queue", E(project().name))
+    + `<div class="search">${I("search")}<input id="q" value="${E(ui.query)}" placeholder="Search title, ID, person or location" oninput="searchWork(this.value)" aria-label="Search work"></div>`
+    + `<div class="filterbar">${["All", "Open", "Overdue", ...types].map(t => `<button class="chip ${ui.filter === t ? "active" : ""}" onclick="setFilter('${t}')">${t}</button>`).join("")}</div>`
+    + panel(`${rs.length} record${rs.length === 1 ? "" : "s"}`, list(rs));
+}
+function searchWork(q) {
+  ui.query = q;
+  render();
+  const x = document.getElementById("q");
+  if (x) { x.focus(); x.setSelectionRange(q.length, q.length); }
+}
+function setFilter(f) { ui.filter = f; render(); }
+
+function detailBlocks(r) {
+  const d = r.details;
+  if (r.type === "Issue") return facts([["Trade", d.trade], ["Impact", d.impact]]) + `<p class="wrap">${E(d.body)}</p>` + photoBlock(r.photo, r.photoLabel);
+  if (r.type === "RFI") return facts([["Spec section", d.spec], ["Ball in court", ownerLabel(r)]]) + `<h3>Question</h3><p class="wrap">${E(d.question)}</p><h3>Response</h3><p class="wrap">${E(d.response)}</p>`;
+  if (r.type === "Change") {
+    const lines = (d.lines || []).map(line => `<tr><td>${E(line.desc)}</td><td>${money(line.amount)}</td></tr>`).join("");
+    const total = (d.lines || []).reduce((n, line) => n + line.amount, 0);
+    return `<p class="wrap">${E(d.body)}</p><table class="lines"><tbody>${lines}<tr><td>Potential exposure</td><td>${money(total)}</td></tr></tbody></table>`;
+  }
+  if (r.type === "Punch") return facts([["Result", d.verdict]]) + `<p class="wrap">${E(d.body)}</p>` + photoBlock(r.photo, r.photoLabel);
+  if (r.type === "Submittal") return facts([["Spec section", d.spec], ["Reviewer", d.reviewer], ["Package", d.package]]) + `<p class="wrap">${E(d.body)}</p>`;
+  if (r.type === "Daily log") {
+    const crew = d.crew.map(row => `<tr><td>${E(row.company)}</td><td>${row.count}</td><td>${row.hours}</td></tr>`).join("");
+    const totalPeople = d.crew.reduce((n, row) => n + row.count, 0);
+    const totalHours = d.crew.reduce((n, row) => n + row.hours, 0);
+    return facts([["Weather", d.weather], ["People / hours", `${totalPeople} / ${totalHours}`]])
+      + `<h3>Crew</h3><table class="lines"><tbody><tr><td>Company</td><td>People</td><td>Hours</td></tr>${crew}</tbody></table>`
+      + `<h3>Work completed</h3><p>${E(d.work)}</p><h3>Delays</h3><p>${E(d.delays)}</p><h3>Incidents</h3><p>${E(d.incidents)}</p>`;
+  }
+  return facts([["Trade", d.trade]]) + `<p class="wrap">${E(d.body)}</p>`;
+}
+function detail() {
+  const r = record(ui.selected);
+  if (!r || r.project !== ui.project) return head("RECORD", "Not on this job", "Switch project to open that record.");
+  const linked = (r.links || []).map(record);
+  const sheet = r.sheet ? drawing(r.sheet) : null;
+  const rev = sheet && sheet.revisions.find(item => item.rev === sheet.currentRev);
+  return `<button class="back" onclick="go('work')">${I("back")} Work queue</button>`
+    + head(`${E(r.id)} · ${E(r.type)}`, E(r.title), E(r.loc))
+    + `<div class="columns"><div>${panel("Record", badge(r) + facts([["Assigned to", ownerLabel(r)], ["Due", pretty(r.due)], ["Status", r.status]]) + detailBlocks(r))}${panel("Activity", `<div class="timeline">${r.events.map(e => `<div class="event">${E(e)}</div>`).join("")}</div>`)}</div>`
+    + `<div>${panel("Linked work", list(linked, "No linked records."))}${panel("Drawing", sheet ? `<button class="item" onclick="showSheet('${E(sheet.id)}')"><img class="thumb" src="${E(rev.image)}" alt=""><span class="grow"><strong>${E(sheet.id)} · Rev ${E(sheet.currentRev)}</strong><small>${E(sheet.title)}</small></span>${I("arrow")}</button>` : "<p class=\"muted\">No drawing linked.</p>")}</div></div>`;
+}
+
+function capture() {
+  const flow = DATA.capture[ui.project];
+  const step = flow.steps[ui.captureStep];
+  const chips = flow.steps.map((item, i) => `<button class="chip ${i === ui.captureStep ? "active" : ""}" onclick="setCapture(${i})">${i + 1} · ${E(item.label)}</button>`).join("");
+  const nav = `<div class="actions">${ui.captureStep ? button("Back", `setCapture(${ui.captureStep - 1})`, "back", "secondary") : ""}${ui.captureStep < 2 ? button("Next", `setCapture(${ui.captureStep + 1})`, "arrow") : button("Open " + flow.openRecord, `openRecord('${flow.openRecord}')`, "arrow")}</div>`;
+  let body;
+  if (ui.captureStep === 0) {
+    body = facts([["Record type", step.type], ["From", step.from], ["Location", step.loc], ["Sheet", step.sheet]]) + `<p class="wrap">${E(step.body)}</p>` + photoBlock(step.photo, step.photoLabel);
+  } else if (ui.captureStep === 1) {
+    body = `<div class="labelrow"><span class="pill amber">Ready to review</span></div>` + facts([["Type", step.type], ["Title", step.title], ["Assignee", step.assignee], ["Due", step.due], ["Spec section", step.spec], ["Location", step.loc], ["Sheet", step.sheet], ["Pin", step.pin]]) + `<p class="wrap">${E(step.body)}</p>`;
+  } else {
+    body = facts([["Type", step.type], ["Record", flow.openRecord]]) + `<p class="wrap">${E(step.body)}</p>` + item(record(flow.openRecord));
+  }
+  return head("FIELD CAPTURE", step.label, E(flow.intro))
+    + `<div class="steps">${chips}</div><div class="columns"><div>${panel(`${ui.captureStep + 1} · ${E(step.label)}`, body + nav)}</div>`
+    + `<div>${panel("Capture path", `<div class="stack"><div class="note"><strong>01 / Document</strong><p>The original note and photo stay with the record.</p></div><div class="note"><strong>02 / Structure</strong><p>Type, assignee, date, sheet, and pin are filled in for review.</p></div><div class="note"><strong>03 / Saved</strong><p>The work queue shows the record after it has been reviewed.</p></div></div>`)}</div></div>`;
+}
+function setCapture(i) { ui.captureStep = i; ui.view = "capture"; render(); window.scrollTo(0, 0); }
+
+function projects() {
+  return head("PORTFOLIO", "Projects", "Two sample jobs.")
+    + `<div class="tilegrid">${DATA.projects.map(p => {
+      const open = DATA.records.filter(r => r.project === p.id && isOpen(r)).length;
+      const budget = ui.role === "PM" ? `<small>Sample budget ${money(p.budget)}</small>` : "";
+      return `<button class="panel projectcard ${p.id === ui.project ? "active" : ""}" onclick="setProject('${p.id}')"><div class="topline"><span class="pill green">Active</span>${I("projects")}</div><h2>${E(p.name)}</h2><small>${E(p.loc)} · ${E(p.phase)}</small><div class="progress"><span style="width:${p.progress}%"></span></div><small>${p.progress}% reported · ${open} open records</small>${budget}</button>`;
+    }).join("")}</div>`;
+}
+
+function drawings() {
+  const sheets = DATA.drawings.filter(d => d.project === ui.project);
+  return head("DOCUMENT CONTROL", "Drawings", E(project().name) + " · current revision first.")
+    + panel("Published sheets", sheets.map(d => `<button class="item" onclick="showSheet('${E(d.id)}')"><img class="thumb" src="${E(d.revisions.find(r => r.rev === d.currentRev).image)}" alt=""><span class="grow"><strong>${E(d.id)} · ${E(d.title)}</strong><small>Revision ${E(d.currentRev)} · published</small></span><span class="pill green">Current</span>${I("arrow")}</button>`).join(""))
+    + `<p class="footnote">Sample sheets for the walkthrough. They are not construction drawings.</p>`;
+}
+function showSheet(id) {
+  const d = drawing(id);
+  ui.sheet = id;
+  ui.rev = d.currentRev;
+  ui.view = "sheet";
+  render();
+  window.scrollTo(0, 0);
+}
+function setRev(rev) { ui.rev = rev; render(); }
+function sheetView() {
+  const d = drawing(ui.sheet);
+  if (!d || d.project !== ui.project) return head("DRAWINGS", "Sheet is on the other job", "Switch project to open it.");
+  const cached = ui.offline && DATA.outbox[ui.project].cached && DATA.outbox[ui.project].cached.sheet === d.id;
+  const shownRev = cached ? DATA.outbox[ui.project].cached.rev : ui.rev;
+  const rev = d.revisions.find(r => r.rev === shownRev) || d.revisions[0];
+  const current = rev.rev === d.currentRev && rev.status === "Current";
+  const pins = !cached && shownRev === d.currentRev ? projectRecords().filter(r => r.sheet === d.id && r.pin) : [];
+  const related = projectRecords().filter(r => r.sheet === d.id);
+  const stale = cached ? `<div class="notice">This device has ${E(d.id)} Rev ${E(shownRev)}. The current published revision is Rev ${E(d.currentRev)}, which is not cached here.</div>` : "";
+  const revButtons = cached
+    ? `<span class="pill red">Cached Rev ${E(shownRev)}</span><span class="pill">Current Rev ${E(d.currentRev)} is not on this device</span>`
+    : d.revisions.map(r => `<button class="chip ${r.rev === shownRev ? "active" : ""}" onclick="setRev('${E(r.rev)}')">Rev ${E(r.rev)} · ${E(r.status)}</button>`).join("");
+  return `<button class="back" onclick="go('drawings')">${I("back")} Drawings</button>`
+    + head(E(d.id), E(d.title), `Revision ${E(shownRev)} · sample sheet`)
+    + `<div class="columns"><div>${panel("Sheet", stale + `<div class="filterbar">${revButtons}</div><div class="sheet"><img class="plan" src="${E(rev.image)}" alt="${E(d.id)} revision ${E(rev.rev)}">${pins.map(r => `<button class="pin" style="left:${E(r.pin.left)};top:${E(r.pin.top)}" onclick="openRecord('${E(r.id)}')" aria-label="Open ${E(r.title)}">${E(r.pin.n)}</button>`).join("")}</div><p class="footnote">${E(rev.note)}</p>`)}</div>`
+    + `<div>${panel("Revision", `<p>${current ? "This is the current sample revision." : "This revision is not the current sheet."}</p><div class="stack" style="margin-top:12px">${d.revisions.map(r => `<div class="note"><strong>Rev ${E(r.rev)} · ${E(r.status)}</strong><p>${E(r.note)}</p></div>`).join("")}</div>`)}${panel("Records on this sheet", list(related))}</div></div>`;
+}
+
+function logs() {
+  const rs = projectRecords().filter(r => r.type === "Daily log");
+  return head("FIELD REPORTING", "Daily logs", E(project().name))
+    + panel("Project reports", list(rs))
+    + `<p class="footnote">Weather, crew, work, and delays are part of each report.</p>`;
+}
+
+function schedule() {
+  const days = Array.from({ length: 14 }, (_, i) => addDays(DATA.scenarioDate, i));
+  const rows = DATA.lookahead.filter(row => row.project === ui.project);
+  const weeks = [days.slice(0, 7), days.slice(7)];
+  const board = weeks.map(week => `<div class="week">${week.map(date => {
+    const items = rows.filter(row => row.date === date);
+    const cards = items.map(row => `<button class="daycard" onclick="openRecord('${E(row.record)}')"><strong>${E(row.title)}</strong><span class="pill ${row.status === "At risk" ? "red" : "amber"}">${E(row.status)}</span></button>`).join("");
+    return `<div class="day ${date === DATA.scenarioDate ? "today" : ""} ${items.length ? "" : "empty"}"><small>${weekday(date)}</small><strong>${pretty(date).replace(", 2026", "")}</strong>${cards}</div>`;
+  }).join("")}</div>`).join("");
+  return head("NEXT 14 DAYS", "Lookahead", E(project().name) + " · " + pretty(DATA.scenarioDate) + " through " + pretty(days[13]))
+    + panel("Upcoming work", `<div class="weeks">${board}</div>`)
+    + `<div class="notice">Sample sequence for the walkthrough. It does not calculate the critical path.</div>`;
+}
+
+function toolPayload(id) {
+  const p = project();
+  const rs = projectRecords();
+  const open = rs.filter(isOpen);
+  const brief = r => ({ id: r.id, type: r.type, title: r.title, status: r.status, owner: ownerLabel(r), due: r.due, drawing: r.sheet || null, links: r.links });
+  if (id === "projects") return { prose: DATA.portfolioNote, json: DATA.projects.map(item => ({ id: item.id, name: item.name, phase: item.phase })) };
+  if (id === "summary") return { prose: p.assistant.summary, json: { project: p.name, openWork: open.length, overdue: open.filter(isOverdue).map(r => r.id), potentialChangeExposure: exposure(rs), sourceIds: rs.map(r => r.id) } };
+  if (id === "search") {
+    const q = p.sampleQuery;
+    return { prose: p.assistant.search, json: { query: q, matches: rs.filter(r => [r.title, r.id, r.details.body, r.details.question, r.details.response].join(" ").toLowerCase().includes(q)).map(brief) } };
+  }
+  if (id === "drawings") return { prose: p.assistant.drawings, json: DATA.drawings.filter(d => d.project === p.id).map(d => ({ id: d.id, title: d.title, currentRevision: d.currentRev, revisions: d.revisions.map(r => ({ rev: r.rev, status: r.status })) })) };
+  if (id === "weekly") return { prose: p.assistant.weekly, json: rs.filter(r => r.type === "Daily log").map(r => ({ ...brief(r), weather: r.details.weather, work: r.details.work, delays: r.details.delays })) };
+  const r = record(p.sampleRecord);
+  return { prose: p.assistant.record, json: { ...brief(r), details: r.details } };
+}
+function integrations() {
+  const tools = [["summary", "What needs attention on this job?"], ["search", "Find records for the sample search"], ["drawings", "Which drawing revisions are current?"], ["weekly", "Prepare a weekly note from the daily logs"], ["record", "Open the sample record"], ["projects", "Which jobs are in the walkthrough?"]];
+  const result = toolPayload(ui.tool);
+  const ask = tools.map(([id, q]) => `<button class="note question ${ui.tool === id ? "active" : ""}" onclick="setTool('${id}')">${E(q)}</button>`).join("");
+  return head("SAMPLE ANSWERS", "Integrations", "Read-only examples composed from the sample records.")
+    + `<div class="columns"><div>${panel("Answer", `<div class="airesult"><p>${E(result.prose)}</p></div><h3>Sample tool JSON</h3><pre class="json">${E(JSON.stringify(result.json, null, 2))}</pre>`)}</div>`
+    + `<div>${panel("Questions", `<div class="stack">${ask}</div>`)}${panel("Boundary", "<p>These answers are written from the sample records in data.js. A production connector would return the same record IDs through a secured read-only endpoint.</p>")}</div></div>`;
+}
+function setTool(id) { ui.tool = id; ui.view = "integrations"; render(); }
+
+function team() {
+  const people = DATA.people.filter(p => p.projects.includes(ui.project));
+  return head("PROJECT DIRECTORY", "Team", E(project().name))
+    + panel("People on this job", people.map(p => `<div class="item"><span class="avatar">${E(p.initials)}</span><span class="grow"><strong>${E(p.name)}</strong><small>${E(p.role)}</small></span></div>`).join(""));
+}
+
+function more() {
+  const tiles = moreTiles[ui.role];
+  return head("WORKSPACE", "More", E(project().name))
+    + `<div class="tilegrid">${tiles.map(([v, icon, t]) => `<button class="tile" onclick="go('${v}')">${I(icon)}<strong>${t}</strong></button>`).join("")}</div>`;
+}
+
+function outbox() {
+  const box = DATA.outbox[ui.project];
+  const cached = box.cached ? `<div class="notice">${E(box.cached.sheet)} Rev ${E(box.cached.rev)} is the copy on this device. Open the sheet to see that cached revision.</div>` : `<div class="note">${E(box.note)}</div>`;
+  const rows = box.items.map(entry => {
+    const r = record(entry.record);
+    return `<div class="outrow">${item(r)}<p class="muted">${E(entry.note)}</p></div>`;
+  }).join("");
+  return head("OFFLINE SAMPLE", "Waiting on this device", E(project().name))
+    + panel("Queued records", `<p>${E(box.note)}</p>${cached}${rows}`)
+    + `<div class="actions">${button("Open the cached sheet", box.cached ? `showSheet('${box.cached.sheet}')` : "go('drawings')", "draw", "secondary")}${button(ui.offline ? "Show the online sample" : "Mark the device offline", "toggleOffline()", "change")}</div>`;
+}
+
+function go(v, f) {
+  if (v === "work") ui.filter = f || "All";
+  else if (f) ui.filter = f;
+  if (v === "capture") ui.captureStep = 0;
+  ui.view = v;
+  render();
+  window.scrollTo(0, 0);
+}
+function openRecord(id) {
+  ui.selected = id;
+  ui.view = "detail";
+  render();
+  window.scrollTo(0, 0);
+}
+function setProject(id) {
+  ui.project = id;
+  ui.selected = "";
+  ui.query = "";
+  ui.filter = "All";
+  ui.captureStep = 0;
+  const sheets = DATA.drawings.filter(d => d.project === id);
+  ui.sheet = sheets[0].id;
+  ui.rev = sheets[0].currentRev;
+  if (!roleViews[ui.role].includes(ui.view) || ui.view === "detail" || ui.view === "sheet") ui.view = "home";
+  render();
+  window.scrollTo(0, 0);
+}
+function setRole(role) {
+  ui.role = role;
+  ui.filter = "All";
+  ui.query = "";
+  if (!roleViews[role].includes(ui.view)) ui.view = "home";
+  render();
+}
+function toggleOffline() {
+  ui.offline = !ui.offline;
+  ui.view = ui.offline ? "outbox" : "home";
+  render();
+  window.scrollTo(0, 0);
+}
+
+const pages = { home, work, detail, capture, projects, drawings, sheet: sheetView, logs, schedule, integrations, team, more, outbox };
+function render() {
+  const nav = roleNav[ui.role];
+  document.getElementById("sideNav").innerHTML = nav.map(v => {
+    const [icon, label] = navMeta[v];
+    const on = ui.view === v || (v === "work" && ui.view === "detail") || (v === "drawings" && ui.view === "sheet") || (v === "more" && ["projects", "team", "logs", "schedule", "integrations", "outbox"].includes(ui.view) && !nav.includes(ui.view));
+    return `<button class="${on ? "active" : ""} ${v === "integrations" ? "ai" : ""}" onclick="go('${v}')">${I(icon)}${label}</button>`;
+  }).join("");
+  const bottom = ["home", "work", "capture", "drawings", "more"];
+  document.getElementById("bottomNav").innerHTML = bottom.map(v => {
+    const [icon, label] = navMeta[v];
+    const on = ui.view === v || (v === "work" && ui.view === "detail") || (v === "drawings" && ui.view === "sheet") || (v === "more" && !["home", "work", "detail", "capture", "drawings", "sheet"].includes(ui.view));
+    return `<button class="${on ? "active" : ""} ${v === "capture" ? "capture" : ""}" onclick="go('${v}')">${I(icon)}${v === "work" && ui.role === "Subcontractor" ? "My work" : v === "work" ? "Work" : label}</button>`;
+  }).join("");
+  const select = document.getElementById("projectSelect");
+  select.innerHTML = DATA.projects.map(p => `<option value="${p.id}" ${p.id === ui.project ? "selected" : ""}>${E(p.name)}</option>`).join("");
+  document.getElementById("roleSelect").value = ui.role;
+  document.getElementById("avatar").textContent = actor().initials;
+  const sync = document.getElementById("sync");
+  sync.className = "sync" + (ui.offline ? " off" : "");
+  sync.innerHTML = `<span class="dot"></span>${ui.offline ? "Offline sample" : "Online sample"}`;
+  sync.setAttribute("aria-label", ui.offline ? "Offline sample. Show the online sample." : "Online sample. Show the offline sample.");
+  document.getElementById("app").innerHTML = (pages[ui.view] || home)();
+}
+
+document.getElementById("brandIcon").innerHTML = I("logo");
+document.getElementById("mobileIcon").innerHTML = I("logo");
+document.getElementById("projectIcon").innerHTML = I("projects");
+document.getElementById("projectSelect").onchange = e => setProject(e.target.value);
+document.getElementById("roleSelect").onchange = e => setRole(e.target.value);
+render();

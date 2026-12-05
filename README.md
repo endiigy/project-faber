@@ -1,20 +1,19 @@
-# Faber — construction management feasibility demo
+# Faber — construction management feasibility walkthrough
 
-Faber is an internal working name, not a cleared commercial brand. Static, mobile-first click-through prototype; all project data is fictional. No authentication, backend, real sync, live MCP connector or LLM. Data is stored locally per browser (not shared between visitors). Do not enter real jobsite data.
+Faber is an internal working name, not a cleared commercial brand. Static, mobile-first screens for a discovery session. All project data is fictional and lives in `data.js`. Nothing is saved, edited, or sent to a server.
 
 ## Run locally
-Open `index.html` or run `python -m http.server 8000` in this directory and open http://localhost:8000.
+Open `index.html` in a browser.
 
-## Publish via GitHub Pages
-Create a repository (e.g. `faber-demo`), commit the contents of this folder to `main`, then Settings → Pages → Build and deployment → Deploy from a branch → `main` / `(root)` → Save. GitHub provides the site URL after deployment. Pages is static and may be publicly accessible, so do not publish private project data or secrets.
+## Walkthrough
+Today shows the role you pick: the PM sees the duct-clash chain and change exposure, the superintendent sees the log and lookahead, and the subcontractor sees that trade's work. Open the issue, the answered RFI, and the draft change. Drawings has separate sheets; M-201 Rev 2 is the superseded route and Rev 3 has the pin. Capture walks a field note, a prepared draft, and the saved record. Daily logs, punch, submittals, and the two-week lookahead are filled in. The header switches to an offline sample with a cached older sheet. Integrations shows a written answer and the sample JSON. Oak Ridge is the second job.
 
-## Demo flow
-Today → overdue issue → linked RFI → Capture → sample note → Prepare draft → confirm assignee/date → save → linked change event. Drawings and offline simulation are available. More → Integrations shows proposed read-only MCP tool responses from local demo data. No external calls occur.
-
-## Future architecture
-React + TypeScript frontend, ASP.NET Core REST API, relational DB and object storage. Optional authenticated remote MCP endpoint using the C# SDK and the same application services. Start read-only; defer in-app AI and write tools. Host API/MCP separately from Pages.
+## Later
+A production pilot would be a separate hosted app: a React client, an ASP.NET Core API, and optional read-only MCP. This folder stays a static walkthrough.
 
 ## Files
 - `index.html`: application shell
 - `styles.css`: responsive styling
-- `app.js`: fictional records, view rendering, interactions and mock MCP tool responses
+- `data.js`: sample projects, people, records, sheets, and walkthrough copy
+- `app.js`: screen rendering
+- `img/`: sample sheet and photo placeholders
